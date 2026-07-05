@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2021.4">
+  <Nodes>
+    <Node ToolID="1">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput" />
+      <Properties>
+        <Configuration>
+          <File OutputFileName="" RecordLimit="" FileFormat="0">input_data.csv</File>
+          <FormatSpecificOptions>
+            <Delimeter value="," />
+          </FormatSpecificOptions>
+        </Configuration>
+      </Properties>
+    </Node>
+    <Node ToolID="2">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect" />
+      <Properties>
+        <Configuration>
+          <SelectFields>
+            <SelectField field="id" selected="True" type="Int32" />
+            <SelectField field="name" selected="True" rename="customer_name" />
+            <SelectField field="secret" selected="False" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+      </Properties>
+    </Node>
+    <Node ToolID="3">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput" />
+      <Properties>
+        <Configuration>
+          <File MaxRecords="" FileFormat="0">output_data.csv</File>
+        </Configuration>
+      </Properties>
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection><Origin ToolID="1" Connection="Output" /><Destination ToolID="2" Connection="Input" /></Connection>
+    <Connection><Origin ToolID="2" Connection="Output" /><Destination ToolID="3" Connection="Input" /></Connection>
+  </Connections>
+</AlteryxDocument>

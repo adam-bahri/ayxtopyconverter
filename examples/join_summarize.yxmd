@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2021.4">
+  <Nodes>
+    <Node ToolID="1">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.TextInput.TextInput" />
+      <Properties>
+        <Configuration>
+          <Fields>
+            <Field name="OrderID" /><Field name="CustomerID" /><Field name="Amount" />
+          </Fields>
+          <Data>
+            <r><c>1</c><c>C1</c><c>100.5</c></r>
+            <r><c>2</c><c>C2</c><c>40</c></r>
+            <r><c>3</c><c>C1</c><c>59.5</c></r>
+            <r><c>4</c><c>C3</c><c>10</c></r>
+          </Data>
+        </Configuration>
+      </Properties>
+    </Node>
+    <Node ToolID="2">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.TextInput.TextInput" />
+      <Properties>
+        <Configuration>
+          <Fields>
+            <Field name="CustomerID" /><Field name="Region" />
+          </Fields>
+          <Data>
+            <r><c>C1</c><c>North</c></r>
+            <r><c>C2</c><c>South</c></r>
+            <r><c>C9</c><c>West</c></r>
+          </Data>
+        </Configuration>
+      </Properties>
+    </Node>
+    <Node ToolID="3">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join" />
+      <Properties>
+        <Configuration>
+          <JoinInfo connection="Left"><Field field="CustomerID" /></JoinInfo>
+          <JoinInfo connection="Right"><Field field="CustomerID" /></JoinInfo>
+        </Configuration>
+      </Properties>
+    </Node>
+    <Node ToolID="4">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Summarize.Summarize" />
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Region" action="GroupBy" rename="Region" />
+            <SummarizeField field="Amount" action="Sum" rename="TotalAmount" />
+            <SummarizeField field="OrderID" action="Count" rename="Orders" />
+          </SummarizeFields>
+        </Configuration>
+      </Properties>
+    </Node>
+    <Node ToolID="5">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Union.Union" />
+      <Properties>
+        <Configuration>
+          <Mode>ByName</Mode>
+        </Configuration>
+      </Properties>
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection><Origin ToolID="1" Connection="Output" /><Destination ToolID="3" Connection="Left" /></Connection>
+    <Connection><Origin ToolID="2" Connection="Output" /><Destination ToolID="3" Connection="Right" /></Connection>
+    <Connection><Origin ToolID="3" Connection="Join" /><Destination ToolID="4" Connection="Input" /></Connection>
+    <Connection><Origin ToolID="3" Connection="Left" /><Destination ToolID="5" Connection="#1" /></Connection>
+    <Connection><Origin ToolID="3" Connection="Right" /><Destination ToolID="5" Connection="#2" /></Connection>
+  </Connections>
+</AlteryxDocument>
